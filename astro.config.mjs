@@ -1,7 +1,9 @@
 import { defineConfig } from 'astro/config';
-import node from '@astrojs/node';
+import vercel from '@astrojs/vercel';
 
 export default defineConfig({
   site: 'https://sendianmep.com',
-  adapter: node({ mode: 'standalone' }),
+  output: 'static',
+  adapter: vercel(),
+  devToolbar: { enabled: false },
 });

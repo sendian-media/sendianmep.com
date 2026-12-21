@@ -1,16 +1,14 @@
 # sendianmep.com
 
-Sendian MEP website built with Astro and the standalone Node adapter.
+Sendian MEP website built with Astro for Vercel. Pages are prerendered; `/api/contact` runs as a Vercel Function.
 
 ```sh
 npm ci
 npm run dev
 npm test
 npm run build
-npm start
 ```
 
-Configure local and hosting settings using `.env.example`. Never commit `.env`.
-See `docs/integrations.md` for Sanity and contact integration setup.
+See `docs/integrations.md` for the MEP environment variables. For local development, put them in `.env` and never commit that file.
 
-Production requires a Node server; do not serve the `dist/` directory with a static file server.
+In Vercel, use the **Astro** framework preset and `npm run build`. Leave the Output Directory at its default: the adapter generates `.vercel/output`, including the contact function. Set the MEP environment variables in Vercel Project Settings before deploying.

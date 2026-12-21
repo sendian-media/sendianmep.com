@@ -2,12 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
+const outputDir = '.vercel/output';
+const staticDir = `${outputDir}/static`;
 const routes = {
-  home: 'dist/client/index.html',
-  about: 'dist/client/about/index.html',
-  services: 'dist/client/services/index.html',
-  contact: 'dist/client/contact/index.html',
-  news: 'dist/client/news/index.html',
+  home: `${staticDir}/index.html`,
+  about: `${staticDir}/about/index.html`,
+  services: `${staticDir}/services/index.html`,
+  contact: `${staticDir}/contact/index.html`,
+  news: `${staticDir}/news/index.html`,
 };
 
 const read = (name) => readFileSync(routes[name], 'utf8');
@@ -19,6 +21,15 @@ const textOf = (html) =>
     .replace(/&amp;/g, '&')
     .replace(/&#39;|’/g, '’')
     .replace(/\s+/g, ' ');
+
+test('Vercel routes contact API requests to a packaged function', () => {
+  const manifest = JSON.parse(readFileSync(`${outputDir}/config.json`, 'utf8'));
+  const route = manifest.routes.find(({ src }) => src && new RegExp(src).test('/api/contact'));
+  assert.ok(route?.dest, 'contact API has no function route');
+  const functionDir = `${outputDir}/functions/${route.dest}.func`;
+  const { handler } = JSON.parse(readFileSync(`${functionDir}/.vc-config.json`, 'utf8'));
+  assert.ok(existsSync(`${functionDir}/${handler}`), 'contact function entry is missing');
+});
 
 test('all five routes build and expose an h1 and unique title', () => {
   const titles = new Set();
@@ -165,11 +176,11 @@ test('shared navigation and footer links point to built routes', () => {
     const hrefs = [...html.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]);
     for (const href of hrefs) {
       if (href.startsWith('/_astro/') || href === '/favicon.png') {
-        const file = `dist/client${href}`;
+        const file = `${staticDir}${href}`;
         assert.ok(existsSync(file), `${name} broken asset link ${href}`);
         continue;
       }
-      const target = href === '/' ? 'dist/client/index.html' : `dist/client${href.replace(/\/$/, '')}/index.html`;
+      const target = `${staticDir}${href.replace(/\/$/, '')}/index.html`;
       assert.ok(existsSync(target), `${name} broken internal link ${href}`);
     }
     assert.ok(!html.includes('href="contact/"'), `${name} still has relative contact link`);
