@@ -1,0 +1,354 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import Icon from '../components/Icon.astro';
+
+import bannerImg from '../assets/images/pages/about-banner.jpeg';
+import storyImg from '../assets/images/pages/about-story.png';
+import philosophyImg from '../assets/images/pages/about-philosophy.png';
+import visionImg from '../assets/images/pages/about-vision.png';
+import approachImg from '../assets/images/pages/about-approach.png';
+
+const approachPoints = [
+  {
+    title: 'Tailored Design',
+    text: 'We craft custom solutions to fit your project’s unique needs.',
+  },
+  {
+    title: 'Expert Installation',
+    text: 'Our skilled team ensures precise and efficient installation.',
+  },
+  {
+    title: 'Ongoing Support',
+    text: 'We provide continuous assistance to maintain smooth operations.',
+  },
+  {
+    title: 'Innovative Solutions',
+    text: 'Our creative approach delivers cutting-edge results.',
+  },
+  {
+    title: 'Sustainable Systems',
+    text: 'We prioritize eco-friendly and cost-effective solutions.',
+  },
+];
+
+const coreValues = [
+  {
+    title: 'Integrity',
+    text: 'We uphold the highest ethical standards, always doing what’s right.',
+  },
+  {
+    title: 'Excellence',
+    text: 'We strive for perfection in every project, setting new standards in engineering.',
+  },
+  {
+    title: 'Professionalism',
+    text: 'We approach every interaction with respect and dedication, ensuring exceptional service.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Us | MEP Engineering Company in Qatar | Sendian"
+  description="Sendian Electro-Mechanical is a leading MEP engineering company in Qatar. Our team of certified professionals delivers innovative mechanical, electrical, and plumbing solutions across all sectors."
+>
+  <PageBanner title="Industry Leader" image={bannerImg} />
+
+  <!-- Our Story -->
+  <section class="section" aria-labelledby="story-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="story-title" class="section-title">Our Story</h2>
+      </div>
+      <div class="split-row">
+        <div class="split-media">
+          <Image
+            src={storyImg}
+            alt=""
+            widths={[480, 800, 1024]}
+            sizes="(min-width: 900px) 520px, 90vw"
+            format="webp"
+            quality={78}
+          />
+        </div>
+        <div class="split-copy">
+          <h3>Our Commitment</h3>
+          <p>
+            At Sendian Electro-Mechanical, we are more than just an MEP company. We are a team of
+            passionate professionals dedicated to redefining excellence in engineering solutions.
+          </p>
+          <p>
+            Our journey began with a vision to transform the landscape of MEP services in Qatar, and
+            today, we stand as a testament to our unwavering commitment to innovation, quality, and
+            client satisfaction.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Philosophy -->
+  <section class="section section--surface" aria-labelledby="philosophy-title">
+    <div class="container">
+      <div class="split-row split-row--reverse">
+        <div class="split-copy">
+          <h2 id="philosophy-title" class="section-title">Our Philosophy</h2>
+          <p>
+            At the heart of our philosophy lies a simple yet powerful belief: every project is
+            unique, and it deserves a bespoke solution. We don’t just offer cookie-cutter services;
+            instead, we take the time to understand the intricacies of each project, working closely
+            with our clients to develop tailored solutions that address their specific needs and
+            exceed their expectations.
+          </p>
+        </div>
+        <div class="split-media">
+          <Image
+            src={philosophyImg}
+            alt=""
+            widths={[480, 800, 1024]}
+            sizes="(min-width: 900px) 520px, 90vw"
+            format="webp"
+            quality={78}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <section class="section" aria-labelledby="vision-title mission-title">
+    <div class="container">
+      <div class="split-row">
+        <div class="split-media">
+          <Image
+            src={visionImg}
+            alt=""
+            widths={[480, 800, 1024]}
+            sizes="(min-width: 900px) 520px, 90vw"
+            format="webp"
+            quality={78}
+          />
+        </div>
+        <div class="split-copy stacked">
+          <div>
+            <h2 id="vision-title" class="section-title">Our Vision</h2>
+            <p>
+              Our vision is to be the leading provider of MEP solutions in Qatar, renowned for our
+              innovation, reliability, and commitment to excellence. We aim to set new benchmarks in
+              engineering excellence, delivering sustainable solutions that enrich the lives of our
+              clients, enhance the communities we serve, and leave a lasting impact on the built
+              environment.
+            </p>
+          </div>
+          <div>
+            <h2 id="mission-title" class="subhead">Our Mission</h2>
+            <p>
+              Our mission is to empower our clients with cutting-edge MEP solutions that drive
+              efficiency, productivity, and profitability. We are dedicated to delivering superior
+              quality, unmatched service, and exceptional value in every project we undertake,
+              ensuring that our clients achieve their goals and surpass their expectations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Approach -->
+  <section class="section section--surface" aria-labelledby="approach-title">
+    <div class="container">
+      <div class="split-row split-row--reverse">
+        <div class="split-copy">
+          <h2 id="approach-title" class="section-title">Our Approach</h2>
+          <p>
+            At Sendian Electro-Mechanical, our holistic approach to MEP services ensures seamless
+            integration and optimal performance. Here’s how we do it:
+          </p>
+          <ul class="check-list">
+            {
+              approachPoints.map((point) => (
+                <li>
+                  <span class="check-chip">
+                    <Icon name="check" size={12} />
+                  </span>
+                  <span>
+                    <strong>{point.title}:</strong> {point.text}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="split-media">
+          <Image
+            src={approachImg}
+            alt=""
+            widths={[480, 800, 1024]}
+            sizes="(min-width: 900px) 520px, 90vw"
+            format="webp"
+            quality={78}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Core Values -->
+  <section class="section" aria-labelledby="values-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="values-title" class="section-title">Our Core Values</h2>
+        <p class="section-sub">At Sendian Electro-Mechanical, our values drive our every action</p>
+      </div>
+      <ul class="values-grid">
+        {
+          coreValues.map((value) => (
+            <li class="value-card">
+              <h3>{value.title}</h3>
+              <p>{value.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <ClosingCta />
+</BaseLayout>
+
+<style>
+  .split-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .split-media {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .split-media::before {
+    content: '';
+    position: absolute;
+    right: -1rem;
+    bottom: -1rem;
+    width: 40%;
+    height: 46%;
+    background: var(--amber);
+    border-radius: 4px;
+    z-index: -1;
+  }
+
+  .split-row--reverse .split-media::before {
+    right: auto;
+    left: -1rem;
+  }
+
+  .split-media :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 14px 34px rgba(26, 26, 26, 0.12);
+  }
+
+  .split-copy h3 {
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .split-copy h3.subhead {
+    margin-top: 0;
+  }
+
+  .split-copy p {
+    color: var(--body);
+    max-width: 54ch;
+  }
+
+  .split-copy p + p {
+    margin-top: 0.85rem;
+  }
+
+  .split-copy.stacked {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .split-copy.stacked .section-title {
+    margin-bottom: 1rem;
+  }
+
+  .check-list {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1.35rem;
+  }
+
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    color: var(--body);
+    font-size: 0.9875rem;
+  }
+
+  .check-chip {
+    display: inline-grid;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--amber);
+    color: var(--charcoal);
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.75rem;
+  }
+
+  .value-card {
+    padding: 1.75rem 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-bottom: 4px solid var(--amber);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(26, 26, 26, 0.06);
+  }
+
+  .value-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.65rem;
+  }
+
+  .value-card p {
+    font-size: 0.9375rem;
+    color: var(--body);
+  }
+
+  @media (max-width: 860px) {
+    .split-row {
+      grid-template-columns: 1fr;
+    }
+
+    .split-media {
+      order: 2;
+    }
+
+    .split-row--reverse .split-media {
+      order: 2;
+    }
+  }
+</style>

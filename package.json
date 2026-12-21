@@ -1,0 +1,21 @@
+{
+  "name": "sendian-mep",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "start": "node --env-file-if-exists=.env dist/server/entry.mjs",
+    "pretest": "astro build",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.2.1",
+    "@fontsource-variable/epilogue": "^5.3.1",
+    "@portabletext/astro": "^0.2.0",
+    "@sanity/client": "^8.18.0",
+    "astro": "^7.5.2"
+  }
+}

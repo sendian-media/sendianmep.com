@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  title?: string;
+  text?: string;
+  href?: string;
+  label?: string;
+}
+
+const {
+  title = 'Get in Touch Today',
+  text = 'Contact us now to discuss your MEP project and experience our commitment to excellence and innovation.',
+  href = '/contact/',
+  label = 'Explore Now',
+} = Astro.props;
+---
+
+<section class="section cta on-dark" aria-labelledby="cta-title">
+  <div class="container cta-inner">
+    <div>
+      <h2 id="cta-title" class="section-title">{title}</h2>
+      <p class="cta-text">{text}</p>
+    </div>
+    <a class="btn" href={href}>
+      {label}
+      <Icon name="arrow-right" size={18} />
+    </a>
+  </div>
+</section>
+
+<style>
+  .cta {
+    background:
+      linear-gradient(112deg, rgba(240, 160, 32, 0.14) 0%, rgba(240, 160, 32, 0) 55%),
+      var(--surface-dark);
+  }
+
+  .cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .cta .section-title {
+    color: var(--amber);
+  }
+
+  .cta .section-title::before {
+    background: var(--white);
+  }
+
+  .cta-text {
+    margin-top: 0.85rem;
+    max-width: 60ch;
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    color: var(--on-dark-muted);
+  }
+</style>

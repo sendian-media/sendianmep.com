@@ -1,0 +1,103 @@
+{
+  "skills": {
+    "build-design-system": {
+      "commit": "c34aeaa319d54a38890b4b67e3852bce2b35d211",
+      "computedHash": "03f78d1f80cedae2e4944e544f05fae5a9be46fd62b5228d268a72fd51f65542",
+      "skillPath": "skills/build-design-system/SKILL.md",
+      "source": "Atharvsinh-codez/REA-Web",
+      "sourceType": "github"
+    },
+    "component-docs": {
+      "commit": "c34aeaa319d54a38890b4b67e3852bce2b35d211",
+      "computedHash": "7587fa4a44bef19d95639e49cbb6077503e91539065d17c9a8325d2c3fcbe65e",
+      "skillPath": "skills/component-docs/SKILL.md",
+      "source": "Atharvsinh-codez/REA-Web",
+      "sourceType": "github"
+    },
+    "design-system-boss": {
+      "commit": "c34aeaa319d54a38890b4b67e3852bce2b35d211",
+      "computedHash": "e3bcd1a5016ca33d6012be959c6cd600a1e6c0d82b8ce6323bfcdccd036982e6",
+      "skillPath": "skills/design-system-boss/SKILL.md",
+      "source": "Atharvsinh-codez/REA-Web",
+      "sourceType": "github"
+    },
+    "design-to-code": {
+      "commit": "c34aeaa319d54a38890b4b67e3852bce2b35d211",
+      "computedHash": "d71a4dc14200d60ba8ce810bc8354211d75326358dbb37fcfeeda16f1138b526",
+      "skillPath": "skills/design-to-code/SKILL.md",
+      "source": "Atharvsinh-codez/REA-Web",
+      "sourceType": "github"
+    },
+    "interactive-showcases": {
+      "commit": "c34aeaa319d54a38890b4b67e3852bce2b35d211",
+      "computedHash": "17e5472a532badb4409959479fdf7873bcde84e2ccc0fd655d46c9b0a8783198",
+      "skillPath": "skills/interactive-showcases/SKILL.md",
+      "source": "Atharvsinh-codez/REA-Web",
+      "sourceType": "github"
+    },
+    "make-font": {
+      "commit": "c34aeaa319d54a38890b4b67e3852bce2b35d211",
+      "computedHash": "989fe160d26d12e87824ac6574673b454acd286ab8f957e0ec8baad72242ca22",
+      "skillPath": "skills/make-font/SKILL.md",
+      "source": "Atharvsinh-codez/REA-Web",
+      "sourceType": "github"
+    },
+    "make-logo": {
+      "commit": "c34aeaa319d54a38890b4b67e3852bce2b35d211",
+      "computedHash": "6ffa4b6c9568dd8ff3fe37689a6f065cdbca54134bb2873fcb8e665c8eaf00bc",
+      "skillPath": "skills/make-logo/SKILL.md",
+      "source": "Atharvsinh-codez/REA-Web",
+      "sourceType": "github"
+    },
+    "make-motion": {
+      "commit": "c34aeaa319d54a38890b4b67e3852bce2b35d211",
+      "computedHash": "443c486b2a3b14ff6651a37cc9329bb6c448832f02d51d3532e5f5ba2fe4fdd5",
+      "skillPath": "skills/make-motion/SKILL.md",
+      "source": "Atharvsinh-codez/REA-Web",
+      "sourceType": "github"
+    },
+    "micro-interactions": {
+      "commit": "c34aeaa319d54a38890b4b67e3852bce2b35d211",
+      "computedHash": "1a3d08ea828baaadffe58bf257b9979856ed5bba1fe9b3f2c8d82ee2d5736059",
+      "skillPath": "skills/micro-interactions/SKILL.md",
+      "source": "Atharvsinh-codez/REA-Web",
+      "sourceType": "github"
+    },
+    "migrate-design-system": {
+      "commit": "c34aeaa319d54a38890b4b67e3852bce2b35d211",
+      "computedHash": "9290e6828ee685b19efba65d751de2318f270d6bf619bfd37edd7a4159dfc0b4",
+      "skillPath": "skills/migrate-design-system/SKILL.md",
+      "source": "Atharvsinh-codez/REA-Web",
+      "sourceType": "github"
+    },
+    "reverse-engineer-website": {
+      "commit": "c34aeaa319d54a38890b4b67e3852bce2b35d211",
+      "computedHash": "f44c5ece161c520c119a567e09cc092d4d8a858b0885cd1a09fd8d3f7de6183b",
+      "skillPath": "skills/reverse-engineer-website/SKILL.md",
+      "source": "Atharvsinh-codez/REA-Web",
+      "sourceType": "github"
+    },
+    "token-mapping": {
+      "commit": "c34aeaa319d54a38890b4b67e3852bce2b35d211",
+      "computedHash": "7356e0252a9b734371b1fa426b06b754c1158636324e825fe4dd4c799700b16b",
+      "skillPath": "skills/token-mapping/SKILL.md",
+      "source": "Atharvsinh-codez/REA-Web",
+      "sourceType": "github"
+    },
+    "ui-review": {
+      "commit": "c34aeaa319d54a38890b4b67e3852bce2b35d211",
+      "computedHash": "6e0aa2f02e4a97bbd160d688ccd8184096dab353215f0ad5b90096d0f48f6459",
+      "skillPath": "skills/ui-review/SKILL.md",
+      "source": "Atharvsinh-codez/REA-Web",
+      "sourceType": "github"
+    },
+    "web-animations": {
+      "commit": "c34aeaa319d54a38890b4b67e3852bce2b35d211",
+      "computedHash": "e182838bcf3eaace156f48901e6fd417c9ca58f71a404c946cad658fdc08e7b4",
+      "skillPath": "skills/web-animations/SKILL.md",
+      "source": "Atharvsinh-codez/REA-Web",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

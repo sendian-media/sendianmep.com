@@ -1,0 +1,32 @@
+---
+import { PortableText } from '@portabletext/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import { getNewsArticles } from '../../lib/news.mjs';
+
+export async function getStaticPaths() {
+  const articles = await getNewsArticles();
+  return (articles || []).map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+const { article } = Astro.props;
+---
+<BaseLayout title={`${article.title} | Sendian MEP`} description={article.summary}>
+  <PageBanner title={article.title} />
+  <article class="section">
+    <div class="container article-body">
+      <p><time datetime={article.publishedAt}>{article.publishedAt}</time>{article.category && ` · ${article.category}`}{article.author && ` · ${article.author}`}</p>
+      {article.image && <img src={article.image.url} alt={article.image.alt} loading="lazy" />}
+      <p>{article.summary}</p>
+      <PortableText value={article.body} />
+      <a href="/news/">Back to news</a>
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  .article-body { max-width: 52rem; line-height: 1.7; }
+  .article-body :global(p), .article-body :global(ul), .article-body :global(ol) { margin-block: 1rem; }
+  .article-body :global(ul), .article-body :global(ol) { padding-inline-start: 1.5rem; }
+  .article-body :global(ul) { list-style: disc; }
+  .article-body :global(ol) { list-style: decimal; }
+  .article-body img { width: 100%; height: auto; margin-block: 2rem; }
+</style>

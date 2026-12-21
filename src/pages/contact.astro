@@ -1,0 +1,353 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import Icon from '../components/Icon.astro';
+import bannerImg from '../assets/images/pages/contact-banner.png';
+
+const privacyText = import.meta.env.CONTACT_PRIVACY_TEXT || '';
+const contactEnabled = import.meta.env.CONTACT_ENABLED === 'true';
+if (contactEnabled && !privacyText) throw new Error('CONTACT_PRIVACY_TEXT is required when contact is enabled.');
+---
+
+<BaseLayout
+  title="Contact Sendian | MEP Contractor in Qatar | Get a Free Quote"
+  description="Contact Sendian Electro-Mechanical, a trusted MEP contractor in Qatar. Reach out to discuss your mechanical, electrical, or plumbing project and get a free consultation today."
+>
+  <PageBanner title="Get in Touch" image={bannerImg} />
+
+  <section class="section" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="contact-title" class="section-title">Contact Us for MEP Solutions and Services</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-details">
+          <div class="detail-item">
+            <span class="detail-icon"><Icon name="pin" size={20} /></span>
+            <div>
+              <h3>Address</h3>
+              <p>P.O. Box 1805, 60 Makkah St., Doha, Qatar</p>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-icon"><Icon name="phone" size={20} /></span>
+            <div>
+              <h3>Phone</h3>
+              <p>
+                Telephone: <a href="tel:+97444866766">+974 44866766</a><br />
+                mobile: <a href="tel:+97431578465">+974 31578465</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-icon"><Icon name="mail" size={20} /></span>
+            <div>
+              <h3>Email</h3>
+              <p><a href="mailto:info@sendianmep.com">info@sendianmep.com</a></p>
+            </div>
+          </div>
+
+          <ul class="social-links" aria-label="Social media">
+            <li>
+              <a href="https://instagram.com/sendianmep" target="_blank" rel="noopener noreferrer" aria-label="Sendian on Instagram">
+                <Icon name="instagram" size={20} />
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/61560201113147/" target="_blank" rel="noopener noreferrer" aria-label="Sendian on Facebook">
+                <Icon name="facebook" size={20} />
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-panel" id="contact-form">
+          <p class="form-note" id="form-hint">
+            {contactEnabled ? 'Send your enquiry using the form below, or email us directly at ' : 'This form is not connected to a server. Submitting opens your email app with a draft; nothing is sent until you send it. You can also email us directly at '}
+            <a href="mailto:info@sendianmep.com">info@sendianmep.com</a>.
+          </p>
+
+          <form
+            class="contact-form"
+            method="post"
+            action={contactEnabled ? '/api/contact' : 'mailto:info@sendianmep.com'}
+            enctype="text/plain"
+            data-server-enabled={String(contactEnabled)}
+            data-privacy-text={privacyText}
+            autocomplete="on"
+            aria-describedby="form-hint"
+          >
+            <div class="field">
+              <label for="full-name">Full Name</label>
+              <input
+                id="full-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                maxlength="200"
+                aria-describedby="form-hint"
+              />
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                maxlength="254"
+                aria-describedby="form-hint"
+              />
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                maxlength="5000"
+                autocomplete="off"
+                aria-describedby="form-hint"
+              ></textarea>
+            </div>
+
+            {contactEnabled && (
+              <>
+                <div class="field">
+                  <label><input type="checkbox" name="consent" required /> {privacyText}</label>
+                </div>
+                <div class="honeypot" aria-hidden="true">
+                  <label for="website">Website</label>
+                  <input id="website" type="text" name="website" tabindex="-1" autocomplete="off" />
+                </div>
+              </>
+            )}
+            <button class="btn" type="submit">Send Message</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <noscript>
+            <p class="form-note">
+              JavaScript is required for online submissions. You can <a href="mailto:info@sendianmep.com">email us directly</a>.
+            </p>
+          </noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta />
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.contact-form');
+  const status = document.getElementById('form-status');
+
+  if (form && status) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      const message = String(data.get('message') ?? '').trim();
+      if (form.dataset.serverEnabled !== 'true') {
+        const subject = `Enquiry from ${name} via sendianmep.com`;
+        const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+        status.textContent = 'Opening your email app. If nothing opens, email info@sendianmep.com directly.';
+        window.location.href = `mailto:info@sendianmep.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (button?.disabled) return;
+      if (button) button.disabled = true;
+      status.textContent = 'Sending your enquiry…';
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, message, consent: data.get('consent') === 'on', privacyText: form.dataset.privacyText, website: String(data.get('website') ?? '') }),
+        });
+        const result = await response.json();
+        status.textContent = result.message || 'Please email us directly.';
+        if (response.ok) form.reset();
+      } catch {
+        status.textContent = 'We could not confirm your submission. Please contact us directly before retrying.';
+      } finally { if (button) button.disabled = false; }
+    });
+  }
+</script>
+
+<style>
+  .honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .field input[type='checkbox'] {
+    width: auto;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .contact-details {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .detail-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .detail-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--amber);
+    color: var(--charcoal);
+  }
+
+  .detail-item h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.25rem;
+  }
+
+  .detail-item p {
+    color: var(--body);
+    font-size: 0.9375rem;
+  }
+
+  .detail-item a,
+  .form-note a {
+    color: var(--charcoal);
+    text-decoration-color: var(--amber);
+    text-underline-offset: 3px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  .social-links a {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--charcoal);
+    color: var(--white);
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+  }
+
+  .social-links a:hover {
+    background: var(--amber);
+    color: var(--charcoal);
+  }
+
+  .form-panel {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    border-top: 4px solid var(--amber);
+  }
+
+  .form-note {
+    font-size: 0.9375rem;
+    color: var(--body);
+    line-height: 1.65;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 1.15rem;
+    margin-top: 1.25rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .field label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 9rem;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--amber-strong);
+    box-shadow: 0 0 0 3px rgba(240, 160, 32, 0.25);
+  }
+
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .contact-form .btn {
+    justify-self: start;
+    min-width: 10rem;
+  }
+
+  .form-status {
+    min-height: 1.5rem;
+    font-size: 0.9375rem;
+    color: var(--charcoal);
+  }
+
+  .form-status:empty {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

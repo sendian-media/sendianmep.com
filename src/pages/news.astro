@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import { getNewsArticles } from '../lib/news.mjs';
+
+const articles = await getNewsArticles();
+---
+
+<BaseLayout
+  title="News | MEP Contractor in Qatar | Sendian"
+  description="Explore Sendian Electro-Mechanical’s latest news, project updates, and MEP industry insights from Qatar’s trusted mechanical, electrical, and plumbing contractor."
+>
+  <PageBanner title="News" />
+
+  <section class="section" aria-label="News articles">
+    <div class="container">
+      {articles && articles.length > 0 ? (
+        <ul class="news-list">
+          {articles.map((article) => (
+            <li class="news-card">
+              {article.image && <img src={article.image.url} alt={article.image.alt} loading="lazy" />}
+              <div>
+                <p>{article.category} <time datetime={article.publishedAt}>{article.publishedAt}</time></p>
+                <h2><a href={`/news/${article.slug}/`}>{article.title}</a></h2>
+                <p>{article.summary}</p>
+                <a href={`/news/${article.slug}/`}>Read article</a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="empty-state">
+          <span class="empty-mark" aria-hidden="true"></span>
+          <h2 id="news-empty-title">{articles ? 'No news posts yet' : 'News is currently unavailable'}</h2>
+          <p>{articles ? 'There are currently no news articles to display. Please check back later for updates from Sendian Electro-Mechanical.' : 'Please check back later for updates from Sendian Electro-Mechanical.'}</p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .news-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.5rem;
+  }
+  .news-card { background: var(--surface); border: 1px solid var(--line); }
+  .news-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .news-card > div { padding: 1.5rem; }
+  .news-card h2 { margin-block: 0.75rem; font-size: 1.35rem; }
+  .news-card p { margin-block: 0.5rem; }
+  .news-card a { color: var(--charcoal); }
+  .empty-state {
+    max-width: 42rem;
+    margin-inline: auto;
+    padding: clamp(2.25rem, 5vw, 3.5rem);
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    border-bottom: 4px solid var(--amber);
+  }
+
+  .empty-mark {
+    display: inline-block;
+    width: 3rem;
+    height: 4px;
+    margin-bottom: 1.25rem;
+    background: var(--amber);
+  }
+
+  .empty-state h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .empty-state p {
+    margin-top: 0.85rem;
+    color: var(--body);
+  }
+</style>

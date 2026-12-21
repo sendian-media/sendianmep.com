@@ -1,0 +1,975 @@
+---
+import { Image, Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+import heroImg from '../assets/images/hero.png';
+import serviceMechanical from '../assets/images/services/5-1-300x300.png';
+import serviceElectrical from '../assets/images/services/7-2-300x300.png';
+import servicePlumbing from '../assets/images/services/8-1-300x300.png';
+import storyImg from '../assets/images/story.png';
+import featureTailored from '../assets/images/features/27.png';
+import featureExcellence from '../assets/images/features/zipwp.jpeg';
+
+import indGov from '../assets/images/industries/23.png';
+import indCommercial from '../assets/images/industries/22.png';
+import indIndustrial from '../assets/images/industries/26.png';
+import indResidential from '../assets/images/industries/12.png';
+import indHealthcare from '../assets/images/industries/24.png';
+import indEducation from '../assets/images/industries/25.png';
+
+import logoAwqaf from '../assets/images/partners/awqaf.png';
+import logoCcq from '../assets/images/partners/ccq.png';
+import logoGord from '../assets/images/partners/gord.png';
+import logoManateq from '../assets/images/partners/manateq.png';
+import logoMinEdu from '../assets/images/partners/ministry-of-education.png';
+import logoQf from '../assets/images/partners/qatar-foundation.png';
+import logoRamco from '../assets/images/partners/ramco-group.png';
+import logoRec from '../assets/images/partners/rec.png';
+import logoUcc from '../assets/images/partners/ucc.png';
+import logoWaseef from '../assets/images/partners/waseef.png';
+
+const services = [
+  {
+    title: 'Mechanical Services',
+    text: 'From HVAC systems to ventilation solutions, we offer expert design, installation, and maintenance services to ensure optimal indoor comfort and air quality for your buildings.',
+    image: serviceMechanical,
+    alt: 'Mechanical Services',
+  },
+  {
+    title: 'Electrical Services',
+    text: 'Our electrical expertise spans lighting systems, power distribution, emergency power solutions, fire alarm systems, and more, ensuring safe and reliable electrical infrastructure for your facilities.',
+    image: serviceElectrical,
+    alt: 'Electrical Services',
+  },
+  {
+    title: 'Plumbing Services',
+    text: 'With our plumbing services, we design and install efficient water supply, drainage, and firefighting systems, meeting the highest standards of functionality and safety for your buildings.',
+    image: servicePlumbing,
+    alt: 'Plumbing Services',
+  },
+];
+
+const industries = [
+  {
+    title: 'Government Institutions',
+    image: indGov,
+    alt: '',
+    items: ['Ministries', 'Municipalities', 'Public Works Departments', 'Government Offices'],
+  },
+  {
+    title: 'Commercial Real Estate Developers',
+    image: indCommercial,
+    alt: '',
+    items: ['Offices', 'Restaurants', 'Shops', 'Retail Spaces', 'Commercial Complexes'],
+  },
+  {
+    title: 'Industrial & Manufacturing Sector',
+    image: indIndustrial,
+    alt: '',
+    items: ['Factories', 'Manufacturing Plants', 'Warehouses', 'Industrial Complexes'],
+  },
+  {
+    title: 'Residential',
+    image: indResidential,
+    alt: '',
+    items: ['Residential Buildings', 'Apartment Complexes', 'Housing Developments'],
+  },
+  {
+    title: 'Healthcare Facilities',
+    image: indHealthcare,
+    alt: '',
+    items: ['Hospitals', 'Medical Centers', 'Clinics', 'Healthcare Laboratories'],
+  },
+  {
+    title: 'Educational Institutions',
+    image: indEducation,
+    alt: '',
+    items: ['Schools', 'Colleges', 'Universities', 'Educational Research Centers'],
+  },
+];
+
+const partners = [
+  { name: 'Awqaf', logo: logoAwqaf },
+  { name: 'CCQ', logo: logoCcq },
+  { name: 'GORD', logo: logoGord },
+  { name: 'Manateq', logo: logoManateq },
+  { name: 'Ministry of Education', logo: logoMinEdu },
+  { name: 'Qatar Foundation', logo: logoQf },
+  { name: 'Ramco Group', logo: logoRamco },
+  { name: 'REC', logo: logoRec },
+  { name: 'UCC', logo: logoUcc },
+  { name: 'Waseef', logo: logoWaseef },
+];
+---
+
+<BaseLayout
+  title="MEP Contractor in Qatar | Sendian Electro-Mechanical"
+  description="Sendian Electro-Mechanical is a trusted MEP contractor in Qatar offering expert mechanical, electrical, and plumbing services for commercial, industrial, and residential projects."
+>
+  <!-- Hero -->
+  <section class="hero on-dark" aria-labelledby="hero-title">
+    <Picture
+      src={heroImg}
+      formats={['avif', 'webp']}
+      widths={[640, 960, 1280, 1920]}
+      sizes="100vw"
+      quality={72}
+      alt=""
+      class="hero-bg"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="container">
+      <div class="hero-copy">
+        <p class="eyebrow">MEP Contractor in Qatar</p>
+        <h1 id="hero-title">Welcome to Sendian <br />Electro-Mechanical</h1>
+        <p class="hero-text">
+          At Sendian Electro-Mechanical, we are your trusted partner for comprehensive MEP
+          (Mechanical, Electrical, Plumbing) solutions in Qatar. From design to installation to
+          maintenance, we deliver excellence in every aspect of our work, ensuring optimal
+          performance and efficiency for your projects.
+        </p>
+        <a class="btn hero-cta" href="/contact/">
+          Explore Now
+          <Icon name="arrow-right" size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Services -->
+  <section class="section section--surface" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 id="services-title" class="section-title">Main Services</h2>
+        <p class="section-sub">
+          Explore our core services designed to meet your MEP construction and maintenance needs.
+        </p>
+      </div>
+
+      <ul class="services-grid">
+        {
+          services.map((service) => (
+            <li class="service-card" data-reveal>
+              <Image
+                src={service.image}
+                alt={service.alt}
+                widths={[300, 600]}
+                sizes="(min-width: 900px) 360px, (min-width: 600px) 45vw, 90vw"
+                format="webp"
+                quality={78}
+                class="service-img"
+              />
+              <h3>{service.title}</h3>
+              <p>{service.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section class="section" aria-labelledby="story-title">
+    <div class="container story-grid">
+      <div class="story-copy" data-reveal>
+        <h2 id="story-title" class="section-title">Our Story</h2>
+        <p class="story-text">
+          At Sendian Electro-Mechanical, our journey began with a vision to redefine excellence in
+          MEP engineering. Founded with a passion for innovation and a commitment to quality, we
+          have since established ourselves as a trusted leader in the industry.
+        </p>
+        <a class="arrow-link" href="/about/">
+          <span class="arrow-link__label">Learn More</span>
+          <span class="arrow-link__chip"><Icon name="arrow-right" size={16} /></span>
+        </a>
+      </div>
+      <div class="story-media" data-reveal>
+        <Image
+          src={storyImg}
+          alt=""
+          widths={[480, 800, 1024]}
+          sizes="(min-width: 900px) 560px, 90vw"
+          format="webp"
+          quality={78}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Trusted by Diverse Industries -->
+  <section class="section section--surface" aria-labelledby="industries-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 id="industries-title" class="section-title">Trusted by Diverse Industries</h2>
+        <p class="section-sub">
+          At Sendian Electro-Mechanical, we have had the privilege of serving a diverse range of
+          clients, including:
+        </p>
+      </div>
+
+      <ul class="industries-grid">
+        {
+          industries.map((industry) => (
+            <li class="industry-card" data-reveal>
+              <Image
+                src={industry.image}
+                alt={industry.alt}
+                widths={[480, 800]}
+                sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 90vw"
+                format="webp"
+                quality={76}
+                class="industry-img"
+              />
+              <div class="industry-body">
+                <h3>{industry.title}</h3>
+                <ul class="industry-list">
+                  {industry.items.map((item) => (
+                    <li>
+                      <span class="industry-check">
+                        <Icon name="check" size={12} />
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="section section--dark testimonial on-dark" aria-label="Client testimonial">
+    <div class="container">
+      <figure class="testimonial-card" data-reveal>
+        <svg
+          class="quote-mark"
+          width="56"
+          height="56"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M9.6 6C6.5 7.4 4.6 10 4.6 13.4c0 2.6 1.7 4.4 4 4.4 2.1 0 3.6-1.5 3.6-3.5 0-2-1.4-3.4-3.3-3.4-.3 0-.7 0-1 .1.4-1.4 1.5-2.6 3-3.4L9.6 6Zm8.2 0c-3.1 1.4-5 4-5 7.4 0 2.6 1.7 4.4 4 4.4 2.1 0 3.6-1.5 3.6-3.5 0-2-1.4-3.4-3.3-3.4-.3 0-.7 0-1 .1.4-1.4 1.5-2.6 3-3.4L17.8 6Z"
+          ></path>
+        </svg>
+        <blockquote>
+          <p>
+            “Working with Sendian Electro-Mechanical was a game-changer for our project. Their
+            attention to detail, expertise, and dedication to excellence ensured that our MEP
+            systems were installed flawlessly. I highly recommend them to anyone in need of
+            top-notch engineering services.”
+          </p>
+        </blockquote>
+        <figcaption>
+          <span class="testimonial-name">Said Al-Awadhi</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 id="why-title" class="section-title">Why Choose Us?</h2>
+        <p class="section-sub">
+          At Sendian Electro-Mechanical, we understand that selecting the right partner for your
+          MEP needs is crucial. Here’s why we stand out:
+        </p>
+      </div>
+
+      <div class="feature-row feature-row--media-left" data-reveal>
+        <div class="feature-copy">
+          <h3>Tailored Solutions</h3>
+          <p>
+            We believe that every project is unique. That’s why we take a personalized approach,
+            offering customized solutions that are tailored to meet the specific needs and
+            requirements of each client. Our team works closely with you to understand your goals
+            and deliver results that exceed your expectations.
+          </p>
+          <a class="arrow-link" href="/services/">
+            <span class="arrow-link__label">Learn More</span>
+            <span class="arrow-link__chip"><Icon name="arrow-right" size={16} /></span>
+          </a>
+        </div>
+        <div class="feature-media">
+          <Image
+            src={featureTailored}
+            alt=""
+            widths={[480, 800, 1024]}
+            sizes="(min-width: 900px) 540px, 90vw"
+            format="webp"
+            quality={78}
+          />
+        </div>
+      </div>
+
+      <div class="feature-row" data-reveal>
+        <div class="feature-copy">
+          <h3>Commitment to Excellence</h3>
+          <p>
+            Excellence is not just a goal for us; it’s our standard. From design to installation to
+            maintenance, we are committed to delivering superior quality and unmatched service at
+            every stage of the project. With our attention to detail, technical expertise, and
+            dedication to customer satisfaction, you can trust us to deliver results that are second
+            to none.
+          </p>
+          <a class="arrow-link" href="/services/">
+            <span class="arrow-link__label">Learn More</span>
+            <span class="arrow-link__chip"><Icon name="arrow-right" size={16} /></span>
+          </a>
+        </div>
+        <div class="feature-media">
+          <Image
+            src={featureExcellence}
+            alt=""
+            widths={[480, 800, 1080]}
+            sizes="(min-width: 900px) 540px, 90vw"
+            format="webp"
+            quality={78}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners -->
+  <section class="section section--surface" aria-labelledby="partners-title">
+    <div class="container">
+      <div class="partners-head">
+        <div class="section-head" data-reveal>
+          <h2 id="partners-title" class="section-title">Our Trusted Partners</h2>
+          <p class="section-sub">Some of the Clients Who Trust Us</p>
+        </div>
+        <div class="carousel-controls" hidden>
+          <button
+            type="button"
+            class="icon-btn"
+            data-carousel-prev
+            aria-label="Previous partners"
+            aria-controls="partners-carousel"
+          >
+            <Icon name="chevron-left" size={20} />
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            data-carousel-next
+            aria-label="Next partners"
+            aria-controls="partners-carousel"
+          >
+            <Icon name="chevron-right" size={20} />
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="partners-viewport"
+        id="partners-carousel"
+        data-carousel
+        tabindex="0"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Trusted partner logos"
+      >
+        <ul class="partners-track">
+          {
+            partners.map((partner) => (
+              <li class="partner-card">
+                <Image
+                  src={partner.logo}
+                  alt={`${partner.name} logo`}
+                  width={200}
+                  height={200}
+                  format="webp"
+                  quality={80}
+                  class="partner-logo"
+                />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get in Touch Today -->
+  <section class="section cta on-dark" aria-labelledby="cta-title">
+    <div class="container cta-inner" data-reveal>
+      <div>
+        <h2 id="cta-title" class="section-title">Get in Touch Today</h2>
+        <p class="cta-text">
+          Contact us now to discuss your MEP project and experience our commitment to excellence and
+          innovation.
+        </p>
+      </div>
+      <a class="btn" href="/contact/">
+        Explore Now
+        <Icon name="arrow-right" size={18} />
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Partner carousel controls
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((viewport) => {
+    const section = viewport.closest('section');
+    const prev = section?.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const next = section?.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    const controls = section?.querySelector<HTMLElement>('.carousel-controls');
+    const cards = viewport.querySelectorAll<HTMLElement>('.partner-card');
+    const track = viewport.querySelector<HTMLElement>('.partners-track');
+    if (!prev || !next || !controls || !track || !cards.length) return;
+
+    controls.hidden = false;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const behavior = () => (reduceMotion.matches ? 'auto' : 'smooth') as ScrollBehavior;
+    const step = () => {
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 16;
+      return cards[0].getBoundingClientRect().width + gap;
+    };
+    const update = () => {
+      const max = viewport.scrollWidth - viewport.clientWidth;
+      prev.disabled = viewport.scrollLeft <= 8;
+      next.disabled = viewport.scrollLeft >= max - 8;
+    };
+
+    prev.addEventListener('click', () => viewport.scrollBy({ left: -step(), behavior: behavior() }));
+    next.addEventListener('click', () => viewport.scrollBy({ left: step(), behavior: behavior() }));
+    let raf = 0;
+    viewport.addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(update);
+      },
+      { passive: true },
+    );
+    window.addEventListener('resize', update);
+    update();
+  });
+
+  // Scroll reveal — content stays visible without JS or with reduced motion
+  const reveals = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    reveals.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+    );
+    reveals.forEach((el) => observer.observe(el));
+  }
+</script>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: clamp(560px, 78vh, 760px);
+    padding-block: clamp(4rem, 10vw, 7rem);
+    overflow: hidden;
+    color: var(--white);
+    background: var(--surface-dark);
+  }
+
+  .hero :global(.hero-bg) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(16, 16, 16, 0.92) 0%, rgba(16, 16, 16, 0.72) 48%, rgba(16, 16, 16, 0.42) 100%),
+      linear-gradient(0deg, rgba(16, 16, 16, 0.35), transparent 45%);
+  }
+
+  .hero-copy {
+    max-width: 41rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.25rem, 5.6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+
+  .hero-text {
+    margin-top: 1.5rem;
+    max-width: 56ch;
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    line-height: 1.65;
+    color: #e9e6e0;
+  }
+
+  .hero-cta {
+    margin-top: 2rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-copy > * {
+      animation: hero-up 0.9s ease-out both;
+    }
+
+    .hero-copy > :nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .hero-copy > :nth-child(3) {
+      animation-delay: 0.2s;
+    }
+
+    .hero-copy > :nth-child(4) {
+      animation-delay: 0.3s;
+    }
+  }
+
+  @keyframes hero-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Main Services */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.75rem;
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.25rem 1.25rem 1.75rem;
+    background: var(--white);
+    border-radius: var(--radius);
+    border-bottom: 4px solid var(--amber);
+    box-shadow: 0 10px 30px rgba(26, 26, 26, 0.06);
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+
+  .service-card :global(.service-img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  .service-card h3 {
+    margin-top: 0.35rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .service-card p {
+    font-size: 0.9375rem;
+    color: var(--body);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .service-card:hover {
+      box-shadow: 0 18px 36px rgba(26, 26, 26, 0.11);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :global(html.js) .service-card.is-visible {
+      transition: opacity 0.6s ease-out, transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      transition-delay: 0ms;
+    }
+
+    :global(html.js) .service-card.is-visible:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  /* Our Story */
+  .story-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .story-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .story-text {
+    margin-top: 1.25rem;
+    max-width: 52ch;
+    font-size: clamp(1rem, 1.3vw, 1.0625rem);
+    color: var(--body);
+  }
+
+  .story-copy .arrow-link {
+    margin-top: 1.75rem;
+  }
+
+  .story-media {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .story-media::before {
+    content: '';
+    position: absolute;
+    left: -1rem;
+    bottom: -1rem;
+    width: 42%;
+    height: 48%;
+    background: var(--amber);
+    border-radius: 4px;
+    z-index: -1;
+  }
+
+  .story-media :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 14px 34px rgba(26, 26, 26, 0.12);
+  }
+
+  /* Industries */
+  .industries-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.75rem;
+  }
+
+  .industry-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(26, 26, 26, 0.06);
+  }
+
+  .industry-card :global(.industry-img) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .industry-body {
+    padding: 1.5rem;
+  }
+
+  .industry-body h3 {
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  .industry-list {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .industry-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.9375rem;
+    color: var(--body);
+  }
+
+  .industry-check {
+    display: inline-grid;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--amber);
+    color: var(--charcoal);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .industries-grid [data-reveal]:nth-child(3n + 2) {
+      transition-delay: 80ms;
+    }
+    :global(html.js) .industries-grid [data-reveal]:nth-child(3n + 3) {
+      transition-delay: 160ms;
+    }
+  }
+
+  /* Testimonial */
+  .testimonial {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .testimonial::before {
+    content: '';
+    position: absolute;
+    top: -7rem;
+    right: -6rem;
+    width: 24rem;
+    height: 24rem;
+    background: var(--amber);
+    opacity: 0.12;
+    border-radius: 2rem;
+    transform: rotate(18deg);
+    pointer-events: none;
+  }
+
+  .testimonial .container {
+    position: relative;
+  }
+
+  .testimonial-card {
+    max-width: 54rem;
+    margin-inline: auto;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    background: var(--white);
+    color: var(--ink);
+    border-radius: var(--radius);
+    border-bottom: 4px solid var(--amber);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.25);
+  }
+
+  .quote-mark {
+    color: var(--amber);
+    margin-bottom: 1rem;
+  }
+
+  .testimonial-card blockquote p {
+    font-size: clamp(1.125rem, 1.9vw, 1.375rem);
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .testimonial-card figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 1.75rem;
+  }
+
+  .testimonial-name {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--charcoal);
+  }
+
+  /* Why Choose Us */
+  .feature-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .feature-row + .feature-row {
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .feature-copy h3 {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .feature-copy p {
+    margin-top: 1rem;
+    max-width: 54ch;
+    color: var(--body);
+  }
+
+  .feature-copy .arrow-link {
+    margin-top: 1.5rem;
+  }
+
+  .feature-media {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .feature-media::before {
+    content: '';
+    position: absolute;
+    right: -1rem;
+    bottom: -1rem;
+    width: 40%;
+    height: 46%;
+    background: var(--amber);
+    border-radius: 4px;
+    z-index: -1;
+  }
+
+  .feature-row--media-left .feature-media::before {
+    right: auto;
+    left: -1rem;
+  }
+
+  .feature-media :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 14px 34px rgba(26, 26, 26, 0.12);
+  }
+
+  @media (min-width: 861px) {
+    .feature-row--media-left .feature-media {
+      order: -1;
+    }
+  }
+
+  /* Partners */
+  .partners-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+  }
+
+  .partners-head .section-head {
+    margin-bottom: 0;
+  }
+
+  .carousel-controls:not([hidden]) {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .partners-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding: 4px 4px 14px;
+    margin-inline: -4px;
+    scrollbar-width: thin;
+  }
+
+  .partners-track {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .partner-card {
+    flex: 0 0 calc((100% - 4rem) / 5);
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    padding: 1.1rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    scroll-snap-align: start;
+  }
+
+  .partner-card :global(.partner-logo) {
+    width: auto;
+    max-width: 100%;
+    max-height: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  @media (max-width: 1024px) {
+    .partner-card {
+      flex-basis: calc((100% - 2rem) / 3);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .partner-card {
+      flex-basis: 58%;
+    }
+  }
+
+  /* CTA */
+  .cta {
+    background:
+      linear-gradient(112deg, rgba(240, 160, 32, 0.14) 0%, rgba(240, 160, 32, 0) 55%),
+      var(--surface-dark);
+  }
+
+  .cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .cta .section-title {
+    color: var(--amber);
+  }
+
+  .cta .section-title::before {
+    background: var(--white);
+  }
+
+  .cta-text {
+    margin-top: 0.85rem;
+    max-width: 60ch;
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    color: var(--on-dark-muted);
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .story-grid,
+    .feature-row {
+      grid-template-columns: 1fr;
+    }
+
+    .feature-media {
+      order: 2;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      min-height: 0;
+    }
+  }
+</style>

@@ -1,0 +1,427 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import Icon from '../components/Icon.astro';
+
+import bannerImg from '../assets/images/pages/services-banner.jpeg';
+import mechImg from '../assets/images/pages/service-mechanical.png';
+import elecImg from '../assets/images/pages/service-electrical.png';
+import plumbImg from '../assets/images/pages/service-plumbing.png';
+import fireImg from '../assets/images/pages/service-fire.png';
+import innovativeImg from '../assets/images/pages/why-innovative.jpeg';
+import trackImg from '../assets/images/pages/why-track-record.png';
+
+const services = [
+  {
+    number: '01',
+    title: 'Mechanical Services',
+    image: mechImg,
+    items: [
+      'Design, installation, and maintenance of HVAC systems.',
+      'Expertise in ventilation solutions for optimal indoor air quality.',
+      'Specialized in boiler and chiller plant design and installation.',
+      'Energy-efficient refrigeration systems tailored to client needs.',
+      'Comprehensive approach to energy management and conservation.',
+    ],
+  },
+  {
+    number: '02',
+    title: 'Electrical Services',
+    image: elecImg,
+    items: [
+      'Design and installation of lighting systems for various applications.',
+      'Expertise in power distribution systems, including medium and low voltage.',
+      'Installation and maintenance of emergency power solutions (backup generators, UPS systems).',
+      'Specialized in fire alarm and detection systems for enhanced safety.',
+      'Design and installation of security and access control systems.',
+    ],
+  },
+  {
+    number: '03',
+    title: 'Plumbing Services',
+    image: plumbImg,
+    items: [
+      'Design and installation of efficient water supply and drainage systems.',
+      'Expertise in sanitary drainage systems for optimal wastewater management.',
+      'Specialized in stormwater management solutions to prevent flooding.',
+      'Installation and maintenance of firefighting systems for enhanced safety.',
+      'Design and installation of rainwater harvesting systems for sustainability.',
+    ],
+  },
+  {
+    number: '04',
+    title: 'Fire Protection Services',
+    image: fireImg,
+    items: [
+      'Design and installation of fire sprinkler systems for fire suppression.',
+      'Expertise in fire suppression systems, including gas suppression solutions.',
+      'Installation and maintenance of fire alarm and detection systems.',
+      'Specialized in fire pump installation to ensure adequate water supply.',
+      'Comprehensive emergency evacuation planning and training services.',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="MEP Services in Qatar – Mechanical, Electrical & Plumbing | Sendian"
+  description="Sendian offers expert MEP services in Qatar including HVAC, electrical installations, plumbing, fire alarm systems, drainage, and more for commercial, industrial, and residential projects."
+>
+  <PageBanner title="Our Services" image={bannerImg} />
+
+  <!-- Main Services -->
+  <section class="section" aria-labelledby="main-services-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="main-services-title" class="section-title">Main Services</h2>
+        <p class="section-sub">
+          Explore our core services designed to meet your MEP construction and maintenance needs.
+        </p>
+      </div>
+
+      <div class="service-list">
+        {
+          services.map((service, index) => (
+            <article class:list={['service-row', { 'service-row--reverse': index % 2 === 1 }]} aria-labelledby={`service-title-${service.number}`}>
+              <div class="service-media">
+                <Image
+                  src={service.image}
+                  alt=""
+                  widths={[480, 800, 1024]}
+                  sizes="(min-width: 900px) 520px, 90vw"
+                  format="webp"
+                  quality={78}
+                />
+              </div>
+              <div class="service-copy">
+                <span class="service-number" aria-hidden="true">{service.number}</span>
+                <h3 id={`service-title-${service.number}`}>{service.title}</h3>
+                <ul class="service-bullets">
+                  {service.items.map((item) => (
+                    <li>
+                      <span class="bullet-chip">
+                        <Icon name="check" size={12} />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a class="arrow-link" href="/contact/">
+                  <span class="arrow-link__label">Get Started</span>
+                  <span class="arrow-link__chip"><Icon name="arrow-right" size={16} /></span>
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="section section--dark testimonial on-dark" aria-label="Client testimonial">
+    <div class="container">
+      <figure class="testimonial-card">
+        <svg
+          class="quote-mark"
+          width="56"
+          height="56"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M9.6 6C6.5 7.4 4.6 10 4.6 13.4c0 2.6 1.7 4.4 4 4.4 2.1 0 3.6-1.5 3.6-3.5 0-2-1.4-3.4-3.3-3.4-.3 0-.7 0-1 .1.4-1.4 1.5-2.6 3-3.4L9.6 6Zm8.2 0c-3.1 1.4-5 4-5 7.4 0 2.6 1.7 4.4 4 4.4 2.1 0 3.6-1.5 3.6-3.5 0-2-1.4-3.4-3.3-3.4-.3 0-.7 0-1 .1.4-1.4 1.5-2.6 3-3.4L17.8 6Z"
+          ></path>
+        </svg>
+        <blockquote>
+          <p>
+            “Choosing Sendian Electro-Mechanical was one of the best decisions we made for our
+            project. Their innovative approach and attention to detail not only met but exceeded our
+            expectations. Thanks to their expertise, our building operates seamlessly, and we’ve
+            received nothing but praise from our clients.”
+          </p>
+        </blockquote>
+        <figcaption>
+          <span class="testimonial-name">Mohammed Al-Jabri</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="why-title" class="section-title">Why Choose Us?</h2>
+        <p class="section-sub">Unlock Your Project’s Potential with sendian MEP</p>
+      </div>
+
+      <div class="feature-row feature-row--media-left">
+        <div class="feature-copy">
+          <h3>Innovative Solutions</h3>
+          <p>
+            We don’t just follow trends; we set them. Our team’s creative thinking and forward-looking
+            approach ensure that your project stands out from the rest, delivering innovative
+            solutions that exceed expectations.
+          </p>
+        </div>
+        <div class="feature-media">
+          <Image
+            src={innovativeImg}
+            alt=""
+            widths={[480, 800, 1080]}
+            sizes="(min-width: 900px) 540px, 90vw"
+            format="webp"
+            quality={78}
+          />
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-copy">
+          <h3>Proven Track Record</h3>
+          <p>
+            With a track record of successful projects and satisfied clients, you can trust Sendian
+            Electro-Mechanical to deliver results. Our reputation for excellence speaks for itself,
+            giving you confidence in the quality of your work.
+          </p>
+        </div>
+        <div class="feature-media">
+          <Image
+            src={trackImg}
+            alt=""
+            widths={[480, 800, 1024]}
+            sizes="(min-width: 900px) 540px, 90vw"
+            format="webp"
+            quality={78}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta />
+</BaseLayout>
+
+<style>
+  .service-list {
+    display: grid;
+    gap: clamp(3rem, 7vw, 5.5rem);
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .service-media {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .service-media::before {
+    content: '';
+    position: absolute;
+    left: -1rem;
+    bottom: -1rem;
+    width: 40%;
+    height: 46%;
+    background: var(--amber);
+    border-radius: 4px;
+    z-index: -1;
+  }
+
+  .service-row--reverse .service-media::before {
+    left: auto;
+    right: -1rem;
+  }
+
+  .service-media :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 14px 34px rgba(26, 26, 26, 0.12);
+  }
+
+  .service-number {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--charcoal);
+    margin-bottom: 0.4rem;
+  }
+
+  .service-copy h3 {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .service-bullets {
+    display: grid;
+    gap: 0.75rem;
+    margin-block: 1.25rem 1.65rem;
+  }
+
+  .service-bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    color: var(--body);
+    font-size: 0.9875rem;
+  }
+
+  .bullet-chip {
+    display: inline-grid;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--amber);
+    color: var(--charcoal);
+  }
+
+  @media (min-width: 861px) {
+    .service-row--reverse .service-media {
+      order: 2;
+    }
+  }
+
+  .testimonial {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .testimonial::before {
+    content: '';
+    position: absolute;
+    top: -7rem;
+    right: -6rem;
+    width: 24rem;
+    height: 24rem;
+    background: var(--amber);
+    opacity: 0.12;
+    border-radius: 2rem;
+    transform: rotate(18deg);
+    pointer-events: none;
+  }
+
+  .testimonial .container {
+    position: relative;
+  }
+
+  .testimonial-card {
+    max-width: 54rem;
+    margin-inline: auto;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    background: var(--white);
+    color: var(--ink);
+    border-radius: var(--radius);
+    border-bottom: 4px solid var(--amber);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.25);
+  }
+
+  .quote-mark {
+    color: var(--amber);
+    margin-bottom: 1rem;
+  }
+
+  .testimonial-card blockquote p {
+    font-size: clamp(1.125rem, 1.9vw, 1.375rem);
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .testimonial-card figcaption {
+    margin-top: 1.5rem;
+  }
+
+  .testimonial-name {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--charcoal);
+  }
+
+  .feature-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .feature-row + .feature-row {
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .feature-copy h3 {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .feature-copy p {
+    margin-top: 1rem;
+    max-width: 54ch;
+    color: var(--body);
+  }
+
+  .feature-media {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .feature-media::before {
+    content: '';
+    position: absolute;
+    right: -1rem;
+    bottom: -1rem;
+    width: 40%;
+    height: 46%;
+    background: var(--amber);
+    border-radius: 4px;
+    z-index: -1;
+  }
+
+  .feature-row--media-left .feature-media::before {
+    right: auto;
+    left: -1rem;
+  }
+
+  .feature-media :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 14px 34px rgba(26, 26, 26, 0.12);
+  }
+
+  @media (min-width: 861px) {
+    .feature-row--media-left .feature-media {
+      order: -1;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .service-row,
+    .feature-row {
+      grid-template-columns: 1fr;
+    }
+
+    .service-media,
+    .feature-media {
+      order: 2;
+    }
+  }
+</style>
