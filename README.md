@@ -1,4 +1,5 @@
 # sendianmep.com
+Count 1
 
 Sendian MEP website built with Astro for Vercel. Pages are prerendered; `/api/contact` runs as a Vercel Function.
 
