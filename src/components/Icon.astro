@@ -23,6 +23,7 @@ const { name, size = 20, class: className } = Astro.props;
   class={className}
   width={size}
   height={size}
+  style={`width: calc(${size} * var(--ds-px)); height: calc(${size} * var(--ds-px));`}
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"

@@ -222,7 +222,7 @@ const coreValues = [
   .split-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
+    gap: clamp(calc(32 * var(--ds-px)), 5vw, calc(72 * var(--ds-px)));
     align-items: center;
   }
 
@@ -234,8 +234,8 @@ const coreValues = [
   .split-media::before {
     content: '';
     position: absolute;
-    right: -1rem;
-    bottom: -1rem;
+    right: calc(-16 * var(--ds-px));
+    bottom: calc(-16 * var(--ds-px));
     width: 40%;
     height: 46%;
     background: var(--amber);
@@ -245,7 +245,7 @@ const coreValues = [
 
   .split-row--reverse .split-media::before {
     right: auto;
-    left: -1rem;
+    left: calc(-16 * var(--ds-px));
   }
 
   .split-media :global(img) {
@@ -257,10 +257,10 @@ const coreValues = [
   }
 
   .split-copy h3 {
-    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    font-size: clamp(calc(22 * var(--ds-px)), 2.2vw, calc(28 * var(--ds-px)));
     font-weight: 700;
     line-height: 1.2;
-    margin-bottom: 1rem;
+    margin-bottom: calc(16 * var(--ds-px));
   }
 
   .split-copy h3.subhead {
@@ -273,39 +273,39 @@ const coreValues = [
   }
 
   .split-copy p + p {
-    margin-top: 0.85rem;
+    margin-top: calc(13.6 * var(--ds-px));
   }
 
   .split-copy.stacked {
     display: flex;
     flex-direction: column;
-    gap: 1.75rem;
+    gap: calc(28 * var(--ds-px));
   }
 
   .split-copy.stacked .section-title {
-    margin-bottom: 1rem;
+    margin-bottom: calc(16 * var(--ds-px));
   }
 
   .check-list {
     display: grid;
-    gap: 0.9rem;
-    margin-top: 1.35rem;
+    gap: calc(14.4 * var(--ds-px));
+    margin-top: calc(21.6 * var(--ds-px));
   }
 
   .check-list li {
     display: flex;
     align-items: flex-start;
-    gap: 0.65rem;
+    gap: calc(10.4 * var(--ds-px));
     color: var(--body);
-    font-size: 0.9875rem;
+    font-size: calc(15.8 * var(--ds-px));
   }
 
   .check-chip {
     display: inline-grid;
     place-items: center;
-    width: 1.2rem;
-    height: 1.2rem;
-    margin-top: 0.25rem;
+    width: calc(19.2 * var(--ds-px));
+    height: calc(19.2 * var(--ds-px));
+    margin-top: calc(4 * var(--ds-px));
     flex-shrink: 0;
     border-radius: 50%;
     background: var(--amber);
@@ -314,12 +314,12 @@ const coreValues = [
 
   .values-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(calc(260 * var(--ds-px)), 1fr));
+    gap: calc(28 * var(--ds-px));
   }
 
   .value-card {
-    padding: 1.75rem 1.5rem;
+    padding: calc(28 * var(--ds-px)) calc(24 * var(--ds-px));
     background: var(--white);
     border: 1px solid var(--line);
     border-bottom: 4px solid var(--amber);
@@ -328,13 +328,13 @@ const coreValues = [
   }
 
   .value-card h3 {
-    font-size: 1.25rem;
+    font-size: calc(20 * var(--ds-px));
     font-weight: 700;
-    margin-bottom: 0.65rem;
+    margin-bottom: calc(10.4 * var(--ds-px));
   }
 
   .value-card p {
-    font-size: 0.9375rem;
+    font-size: calc(15 * var(--ds-px));
     color: var(--body);
   }
 

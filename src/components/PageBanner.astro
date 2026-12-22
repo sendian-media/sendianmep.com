@@ -37,8 +37,8 @@ const { title, image } = Astro.props;
     isolation: isolate;
     display: flex;
     align-items: center;
-    min-height: clamp(280px, 34vw, 420px);
-    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+    min-height: clamp(calc(280 * var(--ds-px)), 34vw, calc(420 * var(--ds-px)));
+    padding-block: clamp(calc(56 * var(--ds-px)), 7vw, calc(88 * var(--ds-px)));
     overflow: hidden;
     color: var(--white);
     background: var(--surface-dark);
@@ -62,7 +62,7 @@ const { title, image } = Astro.props;
   }
 
   .page-banner h1 {
-    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-size: clamp(calc(36 * var(--ds-px)), 5vw, calc(60 * var(--ds-px)));
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.02em;
@@ -72,9 +72,9 @@ const { title, image } = Astro.props;
   .page-banner h1::after {
     content: '';
     display: block;
-    width: 4rem;
-    height: 4px;
-    margin-top: 1.1rem;
+    width: calc(64 * var(--ds-px));
+    height: calc(4 * var(--ds-px));
+    margin-top: calc(17.6 * var(--ds-px));
     background: var(--amber);
   }
 </style>

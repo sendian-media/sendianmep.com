@@ -42,19 +42,19 @@ const articles = await getNewsArticles();
 <style>
   .news-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(288 * var(--ds-px))), 1fr));
+    gap: calc(24 * var(--ds-px));
   }
   .news-card { background: var(--surface); border: 1px solid var(--line); }
   .news-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-  .news-card > div { padding: 1.5rem; }
-  .news-card h2 { margin-block: 0.75rem; font-size: 1.35rem; }
-  .news-card p { margin-block: 0.5rem; }
+  .news-card > div { padding: calc(24 * var(--ds-px)); }
+  .news-card h2 { margin-block: calc(12 * var(--ds-px)); font-size: calc(21.6 * var(--ds-px)); }
+  .news-card p { margin-block: calc(8 * var(--ds-px)); }
   .news-card a { color: var(--charcoal); }
   .empty-state {
-    max-width: 42rem;
+    max-width: calc(672 * var(--ds-px));
     margin-inline: auto;
-    padding: clamp(2.25rem, 5vw, 3.5rem);
+    padding: clamp(calc(36 * var(--ds-px)), 5vw, calc(56 * var(--ds-px)));
     text-align: center;
     background: var(--surface);
     border: 1px solid var(--line);
@@ -64,21 +64,21 @@ const articles = await getNewsArticles();
 
   .empty-mark {
     display: inline-block;
-    width: 3rem;
-    height: 4px;
-    margin-bottom: 1.25rem;
+    width: calc(48 * var(--ds-px));
+    height: calc(4 * var(--ds-px));
+    margin-bottom: calc(20 * var(--ds-px));
     background: var(--amber);
   }
 
   .empty-state h2 {
-    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-size: clamp(calc(24 * var(--ds-px)), 2.6vw, calc(32 * var(--ds-px)));
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.01em;
   }
 
   .empty-state p {
-    margin-top: 0.85rem;
+    margin-top: calc(13.6 * var(--ds-px));
     color: var(--body);
   }
 </style>

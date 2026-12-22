@@ -23,10 +23,10 @@ const { article } = Astro.props;
   </article>
 </BaseLayout>
 <style>
-  .article-body { max-width: 52rem; line-height: 1.7; }
-  .article-body :global(p), .article-body :global(ul), .article-body :global(ol) { margin-block: 1rem; }
-  .article-body :global(ul), .article-body :global(ol) { padding-inline-start: 1.5rem; }
+  .article-body { max-width: calc(832 * var(--ds-px)); line-height: 1.7; }
+  .article-body :global(p), .article-body :global(ul), .article-body :global(ol) { margin-block: calc(16 * var(--ds-px)); }
+  .article-body :global(ul), .article-body :global(ol) { padding-inline-start: calc(24 * var(--ds-px)); }
   .article-body :global(ul) { list-style: disc; }
   .article-body :global(ol) { list-style: decimal; }
-  .article-body img { width: 100%; height: auto; margin-block: 2rem; }
+  .article-body img { width: 100%; height: auto; margin-block: calc(32 * var(--ds-px)); }
 </style>

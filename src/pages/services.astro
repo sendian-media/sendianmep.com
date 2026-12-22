@@ -209,13 +209,13 @@ const services = [
 <style>
   .service-list {
     display: grid;
-    gap: clamp(3rem, 7vw, 5.5rem);
+    gap: clamp(calc(48 * var(--ds-px)), 7vw, calc(88 * var(--ds-px)));
   }
 
   .service-row {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
+    gap: clamp(calc(32 * var(--ds-px)), 5vw, calc(72 * var(--ds-px)));
     align-items: center;
   }
 
@@ -227,8 +227,8 @@ const services = [
   .service-media::before {
     content: '';
     position: absolute;
-    left: -1rem;
-    bottom: -1rem;
+    left: calc(-16 * var(--ds-px));
+    bottom: calc(-16 * var(--ds-px));
     width: 40%;
     height: 46%;
     background: var(--amber);
@@ -238,7 +238,7 @@ const services = [
 
   .service-row--reverse .service-media::before {
     left: auto;
-    right: -1rem;
+    right: calc(-16 * var(--ds-px));
   }
 
   .service-media :global(img) {
@@ -251,15 +251,15 @@ const services = [
 
   .service-number {
     display: inline-block;
-    font-size: 0.875rem;
+    font-size: calc(14 * var(--ds-px));
     font-weight: 700;
     letter-spacing: 0.12em;
     color: var(--charcoal);
-    margin-bottom: 0.4rem;
+    margin-bottom: calc(6.4 * var(--ds-px));
   }
 
   .service-copy h3 {
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-size: clamp(calc(24 * var(--ds-px)), 2.4vw, calc(32 * var(--ds-px)));
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.01em;
@@ -267,24 +267,24 @@ const services = [
 
   .service-bullets {
     display: grid;
-    gap: 0.75rem;
-    margin-block: 1.25rem 1.65rem;
+    gap: calc(12 * var(--ds-px));
+    margin-block: calc(20 * var(--ds-px)) calc(26.4 * var(--ds-px));
   }
 
   .service-bullets li {
     display: flex;
     align-items: flex-start;
-    gap: 0.65rem;
+    gap: calc(10.4 * var(--ds-px));
     color: var(--body);
-    font-size: 0.9875rem;
+    font-size: calc(15.8 * var(--ds-px));
   }
 
   .bullet-chip {
     display: inline-grid;
     place-items: center;
-    width: 1.2rem;
-    height: 1.2rem;
-    margin-top: 0.25rem;
+    width: calc(19.2 * var(--ds-px));
+    height: calc(19.2 * var(--ds-px));
+    margin-top: calc(4 * var(--ds-px));
     flex-shrink: 0;
     border-radius: 50%;
     background: var(--amber);
@@ -305,13 +305,13 @@ const services = [
   .testimonial::before {
     content: '';
     position: absolute;
-    top: -7rem;
-    right: -6rem;
-    width: 24rem;
-    height: 24rem;
+    top: calc(-112 * var(--ds-px));
+    right: calc(-96 * var(--ds-px));
+    width: calc(384 * var(--ds-px));
+    height: calc(384 * var(--ds-px));
     background: var(--amber);
     opacity: 0.12;
-    border-radius: 2rem;
+    border-radius: calc(32 * var(--ds-px));
     transform: rotate(18deg);
     pointer-events: none;
   }
@@ -321,9 +321,9 @@ const services = [
   }
 
   .testimonial-card {
-    max-width: 54rem;
+    max-width: calc(864 * var(--ds-px));
     margin-inline: auto;
-    padding: clamp(1.75rem, 4vw, 3rem);
+    padding: clamp(calc(28 * var(--ds-px)), 4vw, calc(48 * var(--ds-px)));
     background: var(--white);
     color: var(--ink);
     border-radius: var(--radius);
@@ -332,47 +332,49 @@ const services = [
   }
 
   .quote-mark {
+    width: calc(56 * var(--ds-px));
+    height: calc(56 * var(--ds-px));
     color: var(--amber);
-    margin-bottom: 1rem;
+    margin-bottom: calc(16 * var(--ds-px));
   }
 
   .testimonial-card blockquote p {
-    font-size: clamp(1.125rem, 1.9vw, 1.375rem);
+    font-size: clamp(calc(18 * var(--ds-px)), 1.9vw, calc(22 * var(--ds-px)));
     font-weight: 500;
     line-height: 1.55;
     color: var(--ink);
   }
 
   .testimonial-card figcaption {
-    margin-top: 1.5rem;
+    margin-top: calc(24 * var(--ds-px));
   }
 
   .testimonial-name {
     font-weight: 700;
-    font-size: 1rem;
+    font-size: calc(16 * var(--ds-px));
     color: var(--charcoal);
   }
 
   .feature-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
+    gap: clamp(calc(32 * var(--ds-px)), 5vw, calc(72 * var(--ds-px)));
     align-items: center;
   }
 
   .feature-row + .feature-row {
-    margin-top: clamp(3.5rem, 7vw, 6rem);
+    margin-top: clamp(calc(56 * var(--ds-px)), 7vw, calc(96 * var(--ds-px)));
   }
 
   .feature-copy h3 {
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-size: clamp(calc(24 * var(--ds-px)), 2.4vw, calc(32 * var(--ds-px)));
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.01em;
   }
 
   .feature-copy p {
-    margin-top: 1rem;
+    margin-top: calc(16 * var(--ds-px));
     max-width: 54ch;
     color: var(--body);
   }
@@ -385,8 +387,8 @@ const services = [
   .feature-media::before {
     content: '';
     position: absolute;
-    right: -1rem;
-    bottom: -1rem;
+    right: calc(-16 * var(--ds-px));
+    bottom: calc(-16 * var(--ds-px));
     width: 40%;
     height: 46%;
     background: var(--amber);
@@ -396,7 +398,7 @@ const services = [
 
   .feature-row--media-left .feature-media::before {
     right: auto;
-    left: -1rem;
+    left: calc(-16 * var(--ds-px));
   }
 
   .feature-media :global(img) {
